@@ -1,8 +1,14 @@
 package com.boiko.shopapp.data
 
+import com.boiko.shopapp.model.CatalogItem
+import com.boiko.shopapp.model.CategoryStrip
 import com.boiko.shopapp.model.Product
+import com.boiko.shopapp.model.PromoBanner
 
-/** Джерело даних про товари */
+/**
+ * ЛР3. Репозиторій каталогу з тестовими даними.
+ * Для ViewModel це єдине джерело даних — пізніше його можна замінити на БД чи мережу.
+ */
 class ShopRepository {
 
     private val products = listOf(
@@ -14,6 +20,21 @@ class ShopRepository {
         Product(6, "Фітнес-браслет Move", "Гаджети", 999.0, 4.3, "Легкий браслет з моніторингом сну та тренувань."),
         Product(7, "Кабель USB-C 2 м", "Аксесуари", 199.0, 4.5, "Плетений кабель з підтримкою швидкої зарядки 60 Вт."),
         Product(8, "Мікрофон StreamCast", "Аудіо", 1899.0, 4.9, "USB-мікрофон для стрімів і подкастів з кардіоїдною діаграмою."),
+    )
+
+    fun getCatalog(): List<CatalogItem> = listOf(
+        PromoBanner(100, "Чорна п'ятниця", "Знижки до −40 % на аудіо", 0xFFE65100),
+        CategoryStrip(200, "Категорії", listOf("Аудіо", "Аксесуари", "Гаджети", "Ігри", "Фото", "Дім")),
+        products[0],
+        products[1],
+        products[2],
+        PromoBanner(101, "Безкоштовна доставка", "При замовленні від 1000 ₴", 0xFF00796B),
+        products[3],
+        products[4],
+        products[5],
+        CategoryStrip(201, "Популярні бренди", listOf("Sonic", "Pulse", "BoomBox", "Move", "StreamCast")),
+        products[6],
+        products[7],
     )
 
     fun getFeaturedProduct(): Product = products[4]

@@ -27,3 +27,12 @@
 | Картка товару | `product/{productId}` | Велике «фото», опис, ціна, кнопка «Додати в кошик» |
 
 Перехід вперед — `navController.navigate("product/$id")` (з аргументом), назад — кнопка «← До каталогу» (`popBackStack()`), системна кнопка або жест.
+
+## Лабораторна робота №3. Список LazyColumn
+
+Під кнопками головного підекрану каталогу — `LazyColumn`, що займає весь вільний простір (`Modifier.weight(1f)`).
+
+- **Моделі** (`model/Product.kt`, `model/CatalogItem.kt`): `Product`, `PromoBanner`, `CategoryStrip` — спільний `sealed interface CatalogItem`.
+- **Репозиторій** `data/ShopRepository.kt` з тестовими даними → **ViewModel** `viewmodel/CatalogViewModel.kt`.
+- **Розмітки** (`ui/components/CatalogList.kt`): `ProductCard`, `PromoBannerCard`, `CategoryStripRow` — **горизонтальний `LazyRow` у вертикальному списку** (додаткове завдання).
+- Натискання на товар відкриває його картку (навігація з ЛР2).

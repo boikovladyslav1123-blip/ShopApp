@@ -24,7 +24,7 @@ sealed class CatalogRoute(val route: String) {
 
 /**
  * ЛР2. Граф навігації вкладки «Каталог»:
- * головний підекран (розмітка ЛР1 + кнопка переходу) → картка товару.
+ * головний підекран (розмітка ЛР1 + список ЛР3) → картка товару.
  * Кнопку та жест «Назад» NavHost обробляє автоматично.
  */
 @Composable
@@ -41,6 +41,7 @@ fun CatalogNavHost(
     ) {
         composable(CatalogRoute.Home.route) {
             CatalogHomeScreen(
+                items = vm.catalog,
                 featured = vm.featuredProduct,
                 onOpenProduct = { id -> navController.navigate(CatalogRoute.Details.create(id)) }
             )
