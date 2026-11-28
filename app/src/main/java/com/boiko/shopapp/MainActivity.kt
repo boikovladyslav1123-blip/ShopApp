@@ -42,7 +42,7 @@ enum class ShopTab(val label: String, @DrawableRes val icon: Int) {
     CATALOG("Каталог", R.drawable.ic_store),
     CART("Кошик", R.drawable.ic_cart),
     PROFILE("Профіль", R.drawable.ic_person),
-    WAREHOUSE("Склад", R.drawable.ic_inventory),   // ЛР4: БД Room
+    WAREHOUSE("Склад", R.drawable.ic_inventory),   // ЛР4–5: БД Room + API
 }
 
 @PreviewScreenSizes
@@ -69,7 +69,7 @@ fun ShopApp() {
                 ShopTab.CATALOG -> CatalogNavHost(screenModifier)     // ЛР2–3
                 ShopTab.CART -> CartScreen(screenModifier)            // ЛР1: remember / rememberSaveable
                 ShopTab.PROFILE -> ProfileScreen(screenModifier)      // ЛР1: ViewModel
-                ShopTab.WAREHOUSE -> WarehouseScreen(screenModifier)  // ЛР4
+                ShopTab.WAREHOUSE -> WarehouseScreen(screenModifier)  // ЛР4–5
             }
         }
     }

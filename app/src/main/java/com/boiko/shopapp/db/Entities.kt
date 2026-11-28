@@ -23,7 +23,7 @@ data class CategoryEntity(
  * categoryId — зовнішній ключ на categories.id з правилами:
  *  - ON DELETE RESTRICT — не можна видалити категорію, у якій є товари;
  *  - ON UPDATE CASCADE  — зміна id категорії оновлює посилання в товарах.
- * remoteId — зовнішній ідентифікатор товару (null для товарів, доданих вручну).
+ * remoteId — id товару в API (ЛР5); null для товарів, доданих вручну.
  */
 @Entity(
     tableName = "products",

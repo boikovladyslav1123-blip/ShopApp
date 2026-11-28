@@ -55,4 +55,7 @@ interface WarehouseDao {
     @Delete
     suspend fun deleteProduct(product: ProductEntity)
 
+    /** ЛР5: видалення раніше імпортованих з API товарів перед новим імпортом */
+    @Query("DELETE FROM products WHERE remoteId IS NOT NULL")
+    suspend fun deleteImportedProducts()
 }

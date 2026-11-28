@@ -32,7 +32,7 @@ sealed interface WarehouseRow {
     }
 }
 
-/** ЛР4. ViewModel складу: спільний список і операції з БД */
+/** ЛР4–5. ViewModel складу: спільний список, операції з БД та імпорт з API */
 class WarehouseViewModel(application: Application) : AndroidViewModel(application) {
 
     private val repository = WarehouseRepository(ShopDatabase.getInstance(application).warehouseDao())
@@ -52,10 +52,12 @@ class WarehouseViewModel(application: Application) : AndroidViewModel(applicatio
             }
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
-    /** Повідомлення для користувача про помилки */
+    /** Повідомлення для користувача (помилки, результат імпорту) */
     private val _message = MutableStateFlow<String?>(null)
     val message: StateFlow<String?> = _message.asStateFlow()
 
+    private val _isLoading = MutableStateFlow(false)
+    val isLoading: StateFlow<Boolean> = _isLoading.asStateFlow()
 
     init {
         viewModelScope.launch { repository.seedIfEmpty() }
@@ -98,6 +100,17 @@ class WarehouseViewModel(application: Application) : AndroidViewModel(applicatio
 
     fun deleteProduct(product: ProductWithCategory) =
         runDb("Не вдалося видалити товар") { repository.deleteProduct(product.toEntity()) }
+
+    /** ЛР5: завантаження товарів з API та збереження в БД */
+    fun importFromApi() = viewModelScope.launch {
+        _isLoading.value = true
+        _message.value = try {
+            "Імпортовано з DummyJSON: ${repository.importFromApi()} товарів"
+        } catch (e: Exception) {
+            "Помилка мережі: ${e.message ?: "немає з'єднання"}"
+        }
+        _isLoading.value = false
+    }
 
     fun clearMessage() {
         _message.value = null

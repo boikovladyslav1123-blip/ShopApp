@@ -1,7 +1,7 @@
 # ShopApp — лабораторні роботи з дисципліни «Розробка мобільних застосунків»
 
 **Виконав:** Бойко Владислав, група КТ-23
-**Стек:** Kotlin, Jetpack Compose (Material 3), Navigation Compose, Room 3
+**Стек:** Kotlin, Jetpack Compose (Material 3), Navigation Compose, Room 3, Retrofit 3
 
 Застосунок інтернет-магазину з вкладками **Каталог**, **Кошик**, **Профіль**, **Склад**.
 
@@ -50,3 +50,13 @@
 - **Зміна:** «✎» (перейменування категорії / редагування товару), «−» / «+» — кількість на складі.
 - **Видалення:** «✕». Категорію з товарами видалити не можна — спрацьовує `ON DELETE RESTRICT`, користувач бачить повідомлення.
 - **Спільний список:** `JOIN` двох таблиць у DAO → `combine` у `WarehouseViewModel` → категорія (кількість і вартість товарів), під нею товари.
+
+## Лабораторна робота №5. Зовнішнє API
+
+Кнопка **«⇣ Імпорт з API»** на вкладці «Склад» завантажує товари з **DummyJSON** через **Retrofit + Gson**:
+`GET https://dummyjson.com/products?limit=20&select=title,category,price,stock`
+
+- `network/DummyJsonApi.kt` — запит з параметрами `@Query`; `network/ProductDto.kt` — DTO (`ProductsResponseDto`, `RemoteProductDto`) і перетворення в `ProductEntity`; `network/NetworkModule.kt` — Retrofit.
+- `WarehouseRepository.importFromApi()` створює відсутні категорії, видаляє раніше імпортовані товари (`remoteId IS NOT NULL`) і зберігає нові — без дублікатів.
+- Імпортовані товари відображаються в спільному списку з позначкою «з API».
+- У `AndroidManifest.xml` — дозвіл `INTERNET`.

@@ -18,6 +18,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -52,8 +53,8 @@ private sealed interface WarehouseDialog {
 }
 
 /**
- * ЛР4. Склад: дані двох таблиць (categories, products) у спільному списку,
- * додавання / зміна / видалення записів.
+ * ЛР4–5. Склад: дані двох таблиць (categories, products) у спільному списку,
+ * додавання / зміна / видалення записів та імпорт товарів з API.
  */
 @Composable
 fun WarehouseScreen(
@@ -62,6 +63,7 @@ fun WarehouseScreen(
 ) {
     val rows by vm.rows.collectAsState()
     val message by vm.message.collectAsState()
+    val isLoading by vm.isLoading.collectAsState()
     var dialog by remember { mutableStateOf<WarehouseDialog?>(null) }
 
     Column(
@@ -77,12 +79,17 @@ fun WarehouseScreen(
             color = MaterialTheme.colorScheme.secondary
         )
         Spacer(Modifier.height(8.dp))
-        Button(onClick = { dialog = WarehouseDialog.NewCategory }) { Text("+ Категорія") }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Button(onClick = { dialog = WarehouseDialog.NewCategory }) { Text("+ Категорія") }
+            OutlinedButton(onClick = { vm.importFromApi() }, enabled = !isLoading) {
+                Text(if (isLoading) "Імпорт…" else "⇣ Імпорт з API")
+            }
+        }
         message?.let { text ->
             Text(
                 text,
                 fontSize = 13.sp,
-                color = MaterialTheme.colorScheme.error,
+                color = if (text.startsWith("Імпортовано")) InStock else MaterialTheme.colorScheme.error,
                 modifier = Modifier.padding(top = 4.dp)
             )
         }
@@ -208,6 +215,9 @@ private fun WarehouseProductRow(
                 fontSize = 12.sp,
                 color = if (product.quantity > 0) InStock else OutOfStock
             )
+            if (product.remoteId != null) {
+                Text("з API", fontSize = 11.sp, color = MaterialTheme.colorScheme.secondary)
+            }
         }
         TextButton(onClick = onMinus, modifier = Modifier.size(40.dp), contentPadding = PaddingValues(0.dp)) { Text("−") }
         TextButton(onClick = onPlus, modifier = Modifier.size(40.dp), contentPadding = PaddingValues(0.dp)) { Text("+") }
