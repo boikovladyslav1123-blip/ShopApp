@@ -1,12 +1,15 @@
 package com.boiko.shopapp.ui.screens
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -18,6 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.boiko.shopapp.model.Product
 
 private val promos = listOf(
     "Натисніть «Акція дня», щоб побачити пропозицію",
@@ -27,11 +31,16 @@ private val promos = listOf(
 )
 
 /**
- * Каталог: назва магазину, мітка з акцією та кнопка «Акція дня».
- * Розмітка: вирівнювання по лівому краю, зверху екрана.
+ * Головний підекран вкладки «Каталог».
+ * ЛР1: мітка + кнопка «Акція дня» (вирівнювання по лівому краю, зверху).
+ * ЛР2: кнопка «Товар дня →» — перехід на другий підекран.
  */
 @Composable
-fun CatalogHomeScreen(modifier: Modifier = Modifier) {
+fun CatalogHomeScreen(
+    featured: Product,
+    onOpenProduct: (Int) -> Unit,
+    modifier: Modifier = Modifier
+) {
     var promoIndex by rememberSaveable { mutableIntStateOf(0) }
 
     Column(
@@ -49,9 +58,14 @@ fun CatalogHomeScreen(modifier: Modifier = Modifier) {
         )
         Text(promos[promoIndex], fontSize = 15.sp)
         Spacer(Modifier.height(8.dp))
-        // Обробник натискання змінює текст мітки
-        Button(onClick = { promoIndex = promoIndex % (promos.size - 1) + 1 }) {
-            Text("Акція дня")
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            // Обробник натискання змінює текст мітки
+            Button(onClick = { promoIndex = promoIndex % (promos.size - 1) + 1 }) {
+                Text("Акція дня")
+            }
+            OutlinedButton(onClick = { onOpenProduct(featured.id) }) {
+                Text("Товар дня →")
+            }
         }
     }
 }

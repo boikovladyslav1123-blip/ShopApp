@@ -19,8 +19,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.PreviewScreenSizes
+import com.boiko.shopapp.navigation.CatalogNavHost
 import com.boiko.shopapp.ui.screens.CartScreen
-import com.boiko.shopapp.ui.screens.CatalogHomeScreen
 import com.boiko.shopapp.ui.screens.ProfileScreen
 import com.boiko.shopapp.ui.theme.ShopAppTheme
 
@@ -64,7 +64,7 @@ fun ShopApp() {
         Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
             val screenModifier = Modifier.padding(innerPadding)
             when (selectedTab) {
-                ShopTab.CATALOG -> CatalogHomeScreen(screenModifier)
+                ShopTab.CATALOG -> CatalogNavHost(screenModifier)     // ЛР2: навігація всередині вкладки
                 ShopTab.CART -> CartScreen(screenModifier)            // remember / rememberSaveable
                 ShopTab.PROFILE -> ProfileScreen(screenModifier)      // ViewModel
             }
