@@ -22,6 +22,7 @@ import androidx.compose.ui.tooling.preview.PreviewScreenSizes
 import com.boiko.shopapp.navigation.CatalogNavHost
 import com.boiko.shopapp.ui.screens.CartScreen
 import com.boiko.shopapp.ui.screens.ProfileScreen
+import com.boiko.shopapp.ui.screens.WarehouseScreen
 import com.boiko.shopapp.ui.theme.ShopAppTheme
 
 class MainActivity : ComponentActivity() {
@@ -36,11 +37,12 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-/** Вкладки головної навігації: власні елементи замість Home/Favorites/Profile */
+/** Вкладки головної навігації (ЛР1: власні елементи замість Home/Favorites/Profile) */
 enum class ShopTab(val label: String, @DrawableRes val icon: Int) {
     CATALOG("Каталог", R.drawable.ic_store),
     CART("Кошик", R.drawable.ic_cart),
     PROFILE("Профіль", R.drawable.ic_person),
+    WAREHOUSE("Склад", R.drawable.ic_inventory),   // ЛР4: БД Room
 }
 
 @PreviewScreenSizes
@@ -64,9 +66,10 @@ fun ShopApp() {
         Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
             val screenModifier = Modifier.padding(innerPadding)
             when (selectedTab) {
-                ShopTab.CATALOG -> CatalogNavHost(screenModifier)     // ЛР2: навігація всередині вкладки
-                ShopTab.CART -> CartScreen(screenModifier)            // remember / rememberSaveable
-                ShopTab.PROFILE -> ProfileScreen(screenModifier)      // ViewModel
+                ShopTab.CATALOG -> CatalogNavHost(screenModifier)     // ЛР2–3
+                ShopTab.CART -> CartScreen(screenModifier)            // ЛР1: remember / rememberSaveable
+                ShopTab.PROFILE -> ProfileScreen(screenModifier)      // ЛР1: ViewModel
+                ShopTab.WAREHOUSE -> WarehouseScreen(screenModifier)  // ЛР4
             }
         }
     }
